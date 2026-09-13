@@ -23,7 +23,10 @@ Files:
 - `assets/milad-roohi.jpg` – portrait
 
 Stable anchors (keep when editing): `#research`, `#funding`, `#publications`, `#news`, `#about`, `#join`,
-`#theme-*` research areas, `#fund-*` projects, `#pub-*` publications.
+`#talks`, `#theme-*` research areas, `#fund-*` projects, `#pub-*` publications.
+
+Content status: reviewed against the CV (TP snapshot) on September 12, 2026. Works and presentation counts
+follow the CV; citation count and h-index are Google Scholar figures dated June 2026 and are labeled as such on the site.
 
 ## Update workflow
 
