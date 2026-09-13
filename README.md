@@ -8,13 +8,28 @@ Personal / SiRIUS Lab academic site for **Dr. Milad Roohi** (University of Nebra
 
 ## Design
 
-Single-page static site (HTML/CSS). Visual language is intentionally **different** from peer lab templates (e.g. TALI): navy “observatory” hero, Fraunces + Manrope + JetBrains Mono, teal/star accents, numbered research spine instead of icon cards.
+Single-page static site (HTML/CSS/JS, no build step). Editorial academic layout: warm off-white paper,
+deep ink text, restrained academic red accent, Newsreader (serif) with Source Sans 3 (sans).
+Portrait-led introduction, four expandable research areas, compact funding list, searchable and
+year-filterable publications, news, about, and join sections.
+
+Files:
+
+- `index.html` – all content and structure (works without JavaScript)
+- `styles.css` – theme tokens, layout, responsive and reduced-motion rules
+- `script.js` – progressive enhancement only: mobile menu (aria-expanded, Escape, close on link),
+  publication search and year filter with a live result count, and deep-link reveal for collapsed
+  research areas and filtered publications
+- `assets/milad-roohi.jpg` – portrait
+
+Stable anchors (keep when editing): `#research`, `#funding`, `#publications`, `#news`, `#about`, `#join`,
+`#theme-*` research areas, `#fund-*` projects, `#pub-*` publications.
 
 ## Update workflow
 
 1. Edit CV (`cv_tp.tex`) and/or website content pack markdown.
-2. Update `index.html` publications / news / research blurbs.
-3. `git commit` + `git push` to `master`.
+2. Update `index.html` publications / news / research blurbs (add `data-year` on new publication entries and a `.pub-year` group if a new year is needed).
+3. Preview locally, review the changes, then publish through the configured GitHub Pages branch (the redesign was developed on `codex/professional-redesign` from `site-2026`; do not push directly to the Pages branch without review).
 4. Optionally mirror key facts into UNL Herbie (`sirius.unl.edu`) manually.
 
 ## Local preview

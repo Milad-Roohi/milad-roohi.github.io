@@ -1,1246 +1,679 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="SiRIUS Lab — Smart Resilient Infrastructure and Urban Systems at the University of Nebraska–Lincoln, directed by Dr. Milad Roohi. Digital twins, multi-hazard resilience, and decision support.">
+<meta name="description" content="Milad Roohi directs the SiRIUS Lab (Smart Resilient Infrastructure and Urban Systems) at the University of Nebraska–Lincoln. Digital twins, structural health monitoring, community resilience, and decision support for multi-hazard risk.">
 <meta name="author" content="Milad Roohi">
-<title>SiRIUS Lab · Milad Roohi · University of Nebraska–Lincoln</title>
+<meta name="theme-color" content="#f7f3ec">
+<title>Milad Roohi · SiRIUS Lab · University of Nebraska–Lincoln</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-:root {
-  --ink: #0f1c2e;
-  --ink-soft: #2a3b52;
-  --muted: #5c6b7e;
-  --line: #d5dde8;
-  --paper: #f3f6fa;
-  --white: #ffffff;
-  --panel: #e8eef5;
-  --navy: #0b1a2e;
-  --navy-2: #13283f;
-  --star: #f0c75e;
-  --teal: #1a7a8c;
-  --teal-deep: #0f5a68;
-  --active: #1f7a4d;
-  --active-bg: rgba(31,122,77,0.12);
-  --emerging: #2a5f9e;
-  --emerging-bg: rgba(42,95,158,0.12);
-  --max: 1080px;
-  --radius: 14px;
-}
-
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
-body {
-  font-family: "Manrope", system-ui, sans-serif;
-  color: var(--ink);
-  background: var(--paper);
-  line-height: 1.65;
-  -webkit-font-smoothing: antialiased;
-}
-img { max-width: 100%; display: block; }
-a { color: inherit; text-decoration: none; }
-.container { width: min(100% - 2.5rem, var(--max)); margin-inline: auto; }
-
-/* ── Nav ── */
-.site-nav {
-  position: sticky; top: 0; z-index: 50;
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  background: rgba(11, 26, 46, 0.88);
-  border-bottom: 1px solid rgba(255,255,255,0.08);
-  transition: box-shadow 0.2s ease, background 0.2s ease;
-}
-.site-nav.is-scrolled {
-  background: rgba(11, 26, 46, 0.96);
-  box-shadow: 0 10px 30px rgba(0,0,0,0.28);
-}
-.nav-inner {
-  display: flex; align-items: center; justify-content: space-between;
-  height: 64px;
-}
-.brand {
-  display: flex; align-items: center; gap: 0.7rem;
-  color: #fff; font-weight: 700; letter-spacing: 0.02em;
-}
-.brand-mark {
-  width: 28px; height: 28px; border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, #fff7d6 0%, var(--star) 28%, transparent 29%),
-              radial-gradient(circle at 70% 60%, rgba(255,255,255,0.55) 0 1.5px, transparent 2px),
-              linear-gradient(145deg, var(--teal), var(--navy-2));
-  box-shadow: 0 0 0 1px rgba(240,199,94,0.35);
-}
-.brand span { font-size: 0.95rem; }
-.nav-links { display: flex; gap: 1.25rem; align-items: center; }
-.nav-links a {
-  color: rgba(255,255,255,0.72);
-  font-size: 0.88rem; font-weight: 500;
-  transition: color 0.15s;
-}
-.nav-links a:hover { color: #fff; }
-.nav-cta {
-  background: var(--star) !important;
-  color: var(--navy) !important;
-  padding: 0.45rem 0.85rem;
-  border-radius: 999px;
-  font-weight: 700 !important;
-  font-size: 0.82rem !important;
-}
-.nav-toggle {
-  display: none; background: none; border: 0; color: #fff; font-size: 1.4rem; cursor: pointer;
-}
-
-/* ── Hero ── */
-.hero {
-  background:
-    radial-gradient(ellipse 80% 60% at 85% 15%, rgba(240,199,94,0.18), transparent 55%),
-    radial-gradient(ellipse 50% 40% at 10% 80%, rgba(26,122,140,0.28), transparent 50%),
-    linear-gradient(165deg, var(--navy) 0%, var(--navy-2) 55%, #16324d 100%);
-  color: #fff;
-  padding: 4.5rem 0 3.5rem;
-  position: relative;
-  overflow: hidden;
-}
-.hero::after {
-  content: "";
-  position: absolute; inset: 0;
-  background-image: radial-gradient(rgba(255,255,255,0.22) 0.7px, transparent 0.8px);
-  background-size: 28px 28px;
-  opacity: 0.18;
-  pointer-events: none;
-}
-.hero-visual {
-  position: absolute;
-  right: -4%;
-  top: 8%;
-  width: min(46vw, 520px);
-  height: 78%;
-  opacity: 0.45;
-  pointer-events: none;
-  z-index: 0;
-}
-.hero-visual svg { width: 100%; height: 100%; }
-@keyframes drift {
-  0%, 100% { transform: translateY(0); opacity: 0.55; }
-  50% { transform: translateY(-8px); opacity: 0.85; }
-}
-.hero-visual .pulse { animation: drift 5.5s ease-in-out infinite; }
-.hero-visual .pulse-2 { animation: drift 7s ease-in-out infinite 0.8s; }
-.hero-grid {
-  position: relative; z-index: 1;
-  display: grid;
-  grid-template-columns: 1.35fr 0.85fr;
-  gap: 2.5rem;
-  align-items: end;
-}
-.kicker {
-  font-family: "JetBrains Mono", monospace;
-  font-size: 0.72rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--star);
-  margin-bottom: 1rem;
-}
-.hero h1 {
-  font-family: "Fraunces", Georgia, serif;
-  font-weight: 600;
-  font-size: clamp(2.2rem, 5vw, 3.6rem);
-  line-height: 1.08;
-  letter-spacing: -0.02em;
-  max-width: 14ch;
-}
-.hero-lead {
-  margin-top: 1.25rem;
-  color: rgba(255,255,255,0.78);
-  font-size: 1.05rem;
-  max-width: 42ch;
-}
-.hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
-.btn {
-  display: inline-flex; align-items: center; gap: 0.4rem;
-  padding: 0.7rem 1.1rem;
-  border-radius: 999px;
-  font-weight: 600; font-size: 0.9rem;
-  border: 1px solid transparent;
-  transition: transform 0.15s, background 0.15s, border-color 0.15s;
-}
-.btn:hover { transform: translateY(-1px); }
-.btn-primary { background: var(--star); color: var(--navy); }
-.btn-ghost { border-color: rgba(255,255,255,0.28); color: #fff; }
-.btn-ghost:hover { border-color: #fff; background: rgba(255,255,255,0.06); }
-
-.hero-card {
-  background: rgba(255,255,255,0.06);
-  border: 1px solid rgba(255,255,255,0.12);
-  border-radius: var(--radius);
-  padding: 1.25rem;
-  backdrop-filter: blur(8px);
-}
-.hero-card img {
-  width: 112px; height: 112px; border-radius: 50%;
-  object-fit: cover; margin-bottom: 1rem;
-  border: 2px solid rgba(240,199,94,0.55);
-}
-.hero-card h2 {
-  font-family: "Fraunces", Georgia, serif;
-  font-size: 1.35rem; font-weight: 600;
-}
-.hero-card .role { color: rgba(255,255,255,0.7); font-size: 0.9rem; margin: 0.35rem 0 0.9rem; }
-.hero-meta { display: grid; gap: 0.45rem; font-size: 0.85rem; color: rgba(255,255,255,0.78); }
-.hero-meta a { color: var(--star); text-decoration: underline; text-underline-offset: 2px; }
-
-.stats {
-  position: relative; z-index: 1;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 1rem;
-  margin-top: 2.75rem;
-}
-.stat {
-  border-top: 1px solid rgba(255,255,255,0.18);
-  padding-top: 0.9rem;
-}
-.stat strong {
-  display: block;
-  font-family: "Fraunces", Georgia, serif;
-  font-size: 1.85rem;
-  color: var(--star);
-  line-height: 1;
-}
-.stat span { font-size: 0.8rem; color: rgba(255,255,255,0.65); }
-
-/* ── Sections ── */
-section { padding: 4.5rem 0; }
-.section-head { margin-bottom: 2rem; max-width: 44rem; }
-.section-head .jump-links {
-  display: flex; flex-wrap: wrap; gap: 0.55rem;
-  margin-top: 1.1rem;
-}
-.section-head .jump-links a {
-  font-size: 0.82rem; font-weight: 700;
-  color: var(--navy);
-  background: var(--white);
-  border: 1px solid var(--line);
-  padding: 0.45rem 0.85rem;
-  border-radius: 999px;
-  transition: border-color 0.15s, background 0.15s, transform 0.15s;
-}
-.section-head .jump-links a:hover {
-  border-color: var(--teal);
-  background: rgba(26,122,140,0.08);
-  color: var(--teal-deep);
-  transform: translateY(-1px);
-}
-.section-head .jump-links a.primary {
-  background: var(--teal);
-  border-color: var(--teal);
-  color: #fff;
-}
-.section-head .jump-links a.primary:hover {
-  background: var(--teal-deep);
-  border-color: var(--teal-deep);
-  color: #fff;
-}
-.eyebrow {
-  font-family: "JetBrains Mono", monospace;
-  font-size: 0.7rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--teal);
-  margin-bottom: 0.55rem;
-}
-.section-head h2 {
-  font-family: "Fraunces", Georgia, serif;
-  font-size: clamp(1.8rem, 3vw, 2.4rem);
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  line-height: 1.15;
-}
-.section-head p { margin-top: 0.75rem; color: var(--muted); }
-
-/* Research spine */
-.research-list { display: grid; gap: 0; }
-.research-categories { display: grid; gap: 1.25rem; }
-.research-cat {
-  background: var(--white);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 1.35rem 1.4rem 0.35rem;
-  transition: border-color 0.18s, box-shadow 0.18s, transform 0.18s;
-}
-.research-cat:hover {
-  border-color: rgba(26,122,140,0.35);
-  box-shadow: 0 14px 36px rgba(15,28,46,0.08);
-  transform: translateY(-2px);
-}
-.research-cat-head {
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-  gap: 0.75rem; margin-bottom: 0.35rem;
-}
-.research-cat-head h3 {
-  font-family: "Fraunces", Georgia, serif;
-  font-size: 1.35rem; font-weight: 600; letter-spacing: -0.01em;
-}
-.research-cat > p.cat-lead { color: var(--muted); font-size: 0.95rem; margin-bottom: 0.5rem; max-width: 62ch; }
-.research-item {
-  display: grid;
-  grid-template-columns: 3.25rem 1fr auto;
-  gap: 1rem;
-  align-items: start;
-  padding: 1.05rem 0;
-  border-bottom: 1px solid var(--line);
-  border-radius: 8px;
-  margin: 0 -0.35rem;
-  padding-left: 0.35rem; padding-right: 0.35rem;
-  transition: background 0.15s, border-color 0.15s;
-}
-.research-item:last-child { border-bottom: 0; }
-.research-item:hover { background: rgba(26,122,140,0.04); }
-.r-num {
-  font-family: "JetBrains Mono", monospace;
-  font-size: 0.85rem;
-  color: var(--teal);
-  padding-top: 0.25rem;
-}
-.research-item h3 {
-  font-family: "Fraunces", Georgia, serif;
-  font-size: 1.25rem;
-  font-weight: 600;
-  margin-bottom: 0.35rem;
-}
-.research-item p { color: var(--ink-soft); font-size: 0.95rem; max-width: 58ch; }
-.tag-row { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.7rem; }
-.tag {
-  font-size: 0.72rem; font-weight: 600;
-  color: var(--teal-deep);
-  background: rgba(26,122,140,0.1);
-  border: 1px solid rgba(26,122,140,0.18);
-  padding: 0.2rem 0.55rem;
-  border-radius: 999px;
-}
-.status-pill {
-  font-family: "JetBrains Mono", monospace;
-  font-size: 0.68rem;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  padding: 0.28rem 0.65rem;
-  border-radius: 999px;
-  border: 1px solid transparent;
-}
-.status-pill.active {
-  color: var(--active);
-  background: var(--active-bg);
-  border-color: rgba(31,122,77,0.22);
-}
-.status-pill.emerging {
-  color: var(--emerging);
-  background: var(--emerging-bg);
-  border-color: rgba(42,95,158,0.22);
-}
-.open-links {
-  display: flex; flex-wrap: wrap; gap: 0.55rem;
-  margin: 0.9rem 0 1.1rem;
-}
-.open-links a {
-  font-size: 0.8rem; font-weight: 600;
-  color: var(--teal-deep);
-  background: rgba(26,122,140,0.08);
-  border: 1px solid rgba(26,122,140,0.2);
-  padding: 0.35rem 0.7rem;
-  border-radius: 999px;
-  transition: background 0.15s, border-color 0.15s, transform 0.15s;
-}
-.open-links a:hover {
-  background: rgba(26,122,140,0.14);
-  border-color: var(--teal);
-  transform: translateY(-1px);
-}
-
-
-.meta-row {
-  display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.35rem 0.65rem;
-  margin-top: 0.7rem; font-size: 0.82rem;
-}
-.meta-label {
-  font-family: "JetBrains Mono", monospace;
-  font-size: 0.68rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--muted);
-  min-width: 4.2rem;
-}
-.meta-row a {
-  color: var(--teal-deep);
-  font-weight: 600;
-  text-decoration: underline;
-  text-decoration-color: rgba(26,122,140,0.35);
-  text-underline-offset: 2px;
-}
-.meta-row a:hover { color: var(--teal); text-decoration-color: var(--teal); }
-.meta-row .sep { color: var(--line); }
-
-.funding-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1rem;
-}
-.funding-card {
-  background: var(--white);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 1.15rem 1.25rem;
-  transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
-}
-.funding-card:hover {
-  border-color: rgba(26,122,140,0.35);
-  box-shadow: 0 12px 28px rgba(15,28,46,0.07);
-  transform: translateY(-2px);
-}
-.funding-card .agency {
-  font-family: "JetBrains Mono", monospace;
-  font-size: 0.68rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--teal);
-}
-.funding-card h3 {
-  font-size: 1.02rem;
-  font-weight: 700;
-  margin: 0.4rem 0 0.45rem;
-  line-height: 1.35;
-}
-.funding-card p { color: var(--ink-soft); font-size: 0.88rem; }
-.funding-card .f-links {
-  display: flex; flex-wrap: wrap; gap: 0.5rem;
-  margin-top: 0.85rem;
-}
-.funding-card .f-links a {
-  font-size: 0.75rem; font-weight: 700;
-  color: var(--teal-deep);
-  background: rgba(26,122,140,0.08);
-  border: 1px solid rgba(26,122,140,0.18);
-  padding: 0.25rem 0.55rem;
-  border-radius: 999px;
-}
-.funding-card .f-links a:hover { border-color: var(--teal); background: rgba(26,122,140,0.14); }
-.pub-theme {
-  display: inline-flex; align-items: center; gap: 0.35rem;
-  margin-top: 0.5rem;
-  font-size: 0.75rem; font-weight: 600;
-  color: var(--teal-deep);
-}
-.pub-theme a {
-  color: var(--teal-deep);
-  text-decoration: underline;
-  text-decoration-color: rgba(26,122,140,0.3);
-  text-underline-offset: 2px;
-}
-.pub-theme a:hover { color: var(--teal); }
-@media (max-width: 860px) {
-  .funding-grid { grid-template-columns: 1fr; }
-}
-
-/* Pubs */
-.pub-toolbar {
-  display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center;
-  justify-content: space-between; margin-bottom: 1.5rem;
-}
-.pub-year { margin-top: 1.75rem; }
-.pub-year h3 {
-  font-family: "JetBrains Mono", monospace;
-  font-size: 0.78rem;
-  letter-spacing: 0.12em;
-  color: var(--teal);
-  margin-bottom: 0.75rem;
-}
-.pub {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 1rem;
-  padding: 1rem 0.85rem;
-  margin: 0 -0.85rem;
-  border-bottom: 1px solid var(--line);
-  border-radius: 10px;
-  transition: background 0.15s, box-shadow 0.15s, transform 0.15s;
-}
-.pub:hover {
-  background: rgba(26,122,140,0.04);
-  box-shadow: inset 3px 0 0 var(--teal);
-}
-.pub h4 { font-size: 1rem; font-weight: 600; line-height: 1.4; }
-.pub .authors { color: var(--muted); font-size: 0.88rem; margin-top: 0.25rem; }
-.pub .venue { color: var(--ink-soft); font-size: 0.88rem; margin-top: 0.2rem; font-style: italic; }
-.badge {
-  display: inline-block;
-  margin-top: 0.45rem;
-  font-size: 0.7rem; font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--navy);
-  background: var(--star);
-  padding: 0.18rem 0.5rem;
-  border-radius: 4px;
-}
-.pub-doi {
-  font-family: "JetBrains Mono", monospace;
-  font-size: 0.72rem;
-  color: var(--teal);
-  align-self: start;
-  padding-top: 0.2rem;
-}
-
-/* News */
-.news-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1rem;
-}
-.news-card {
-  background: var(--white);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 1.25rem 1.35rem;
-  transition: border-color 0.15s, box-shadow 0.15s;
-}
-.news-card:hover {
-  border-color: rgba(26,122,140,0.35);
-  box-shadow: 0 10px 28px rgba(15,28,46,0.06);
-}
-.news-card .when {
-  font-family: "JetBrains Mono", monospace;
-  font-size: 0.7rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-.news-card h3 { font-size: 1.05rem; margin: 0.45rem 0 0.35rem; font-weight: 700; }
-.news-card p { color: var(--ink-soft); font-size: 0.9rem; }
-
-/* About band */
-.about-band {
-  background: var(--navy);
-  color: #fff;
-  padding: 4.5rem 0;
-}
-.about-grid {
-  display: grid;
-  grid-template-columns: 1fr 1.2fr;
-  gap: 2.5rem;
-  align-items: start;
-}
-.about-band h2 {
-  font-family: "Fraunces", Georgia, serif;
-  font-size: clamp(1.8rem, 3vw, 2.3rem);
-  font-weight: 600;
-}
-.about-band p { color: rgba(255,255,255,0.78); margin-top: 1rem; }
-.about-list { margin-top: 1.25rem; display: grid; gap: 0.55rem; }
-.about-list li {
-  list-style: none;
-  padding-left: 1rem;
-  position: relative;
-  color: rgba(255,255,255,0.82);
-  font-size: 0.95rem;
-}
-.about-list li::before {
-  content: "";
-  position: absolute; left: 0; top: 0.55rem;
-  width: 6px; height: 6px; border-radius: 50%;
-  background: var(--star);
-}
-
-/* Join */
-.join {
-  background: linear-gradient(135deg, var(--panel), var(--white));
-  border: 1px solid var(--line);
-  border-radius: calc(var(--radius) + 4px);
-  padding: 2rem;
-  display: grid;
-  grid-template-columns: 1.4fr auto;
-  gap: 1.5rem;
-  align-items: center;
-}
-.join h2 {
-  font-family: "Fraunces", Georgia, serif;
-  font-size: 1.7rem;
-  font-weight: 600;
-}
-.join p { color: var(--muted); margin-top: 0.5rem; max-width: 52ch; }
-.join .hiring {
-  display: inline-block;
-  margin-top: 0.85rem;
-  font-size: 0.82rem; font-weight: 700;
-  color: var(--active);
-  background: var(--active-bg);
-  border: 1px solid rgba(31,122,77,0.22);
-  padding: 0.35rem 0.75rem;
-  border-radius: 999px;
-}
-.join .btn-primary { background: var(--teal); color: #fff; }
-.join .btn-primary:hover { background: var(--teal-deep); }
-
-footer {
-  padding: 2.5rem 0 3rem;
-  border-top: 1px solid var(--line);
-  color: var(--muted);
-  font-size: 0.85rem;
-}
-.footer-inner {
-  display: flex; flex-wrap: wrap; gap: 1rem;
-  justify-content: space-between; align-items: center;
-}
-.footer-links { display: flex; gap: 1rem; flex-wrap: wrap; }
-.footer-links a:hover { color: var(--teal); }
-
-@media (max-width: 860px) {
-  .hero-grid, .about-grid, .join, .news-grid { grid-template-columns: 1fr; }
-  .stats { grid-template-columns: repeat(2, 1fr); }
-  .research-item { grid-template-columns: 2.5rem 1fr; }
-  .status-pill { align-self: start; }
-  .nav-links { display: none; }
-  .nav-links.open {
-    display: flex; flex-direction: column;
-    position: absolute; top: 64px; left: 0; right: 0;
-    background: var(--navy); padding: 1rem 1.25rem 1.25rem;
-    border-bottom: 1px solid rgba(255,255,255,0.08);
-  }
-  .nav-toggle { display: block; }
-  .pub { grid-template-columns: 1fr; }
-}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.className = document.documentElement.className.replace('no-js', 'js');</script>
 </head>
 <body>
+<div id="top" class="page-top" aria-hidden="true"></div>
 
-<nav class="site-nav">
-  <div class="container nav-inner">
-    <a class="brand" href="#top">
-      <span class="brand-mark" aria-hidden="true"></span>
-      <span>SiRIUS Lab</span>
-    </a>
-    <button class="nav-toggle" id="navToggle" aria-label="Menu">☰</button>
-    <div class="nav-links" id="navLinks">
-      <a href="#research">Research</a>
-      <a href="#funding">Funding</a>
-      <a href="#publications">Publications</a>
-      <a href="#news">News</a>
-      <a href="#about">About</a>
-      <a class="nav-cta" href="#join">Join</a>
-    </div>
-  </div>
-</nav>
+<a class="skip-link" href="#main">Skip to main content</a>
 
-<header class="hero" id="top">
-  <div class="hero-visual" aria-hidden="true">
-    <svg viewBox="0 0 560 420" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <g stroke="rgba(240,199,94,0.35)" stroke-width="1.2">
-        <path d="M80 300 L160 220 L240 260 L320 160 L400 210 L480 120"/>
-        <path d="M140 340 L220 280 L300 310 L380 240 L460 270"/>
-      </g>
-      <g class="pulse">
-        <rect x="150" y="210" width="28" height="46" rx="3" fill="rgba(26,122,140,0.55)" stroke="rgba(240,199,94,0.7)"/>
-        <rect x="188" y="190" width="24" height="66" rx="3" fill="rgba(26,122,140,0.4)" stroke="rgba(255,255,255,0.35)"/>
-        <rect x="222" y="230" width="30" height="26" rx="3" fill="rgba(240,199,94,0.35)" stroke="rgba(240,199,94,0.65)"/>
-      </g>
-      <g class="pulse-2">
-        <circle cx="320" cy="160" r="7" fill="#f0c75e"/>
-        <circle cx="400" cy="210" r="5" fill="rgba(255,255,255,0.8)"/>
-        <circle cx="240" cy="260" r="5" fill="rgba(26,122,140,0.9)"/>
-        <circle cx="480" cy="120" r="6" fill="#f0c75e"/>
-      </g>
-      <path d="M300 140 C360 100, 420 130, 450 90" stroke="rgba(255,255,255,0.25)" stroke-dasharray="4 6"/>
-      <text x="330" y="78" fill="rgba(240,199,94,0.75)" font-family="JetBrains Mono, monospace" font-size="11">digital twin · hazard graph</text>
-    </svg>
-  </div>
-  <div class="container">
-    <div class="hero-grid">
-      <div>
-        <p class="kicker">University of Nebraska–Lincoln · Durham School</p>
-        <h1>Smart Resilient Infrastructure &amp; Urban Systems</h1>
-        <p class="hero-lead">
-          Digital twins, sensing, and decision support for communities facing earthquakes,
-          extreme wind, flooding, fire, and climate-driven hazards.
-        </p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#research">Explore research</a>
-          <a class="btn btn-ghost" href="https://sirius.unl.edu/" target="_blank" rel="noopener">UNL lab site →</a>
-        </div>
-      </div>
-      <aside class="hero-card">
-        <img src="assets/milad-roohi.jpg" alt="Portrait of Milad Roohi" width="112" height="112">
-        <h2>Milad Roohi, Ph.D.</h2>
-        <p class="role">Assistant Professor · Director, SiRIUS Lab<br>College of Engineering Teaching Fellow</p>
-        <div class="hero-meta">
-          <div><a href="mailto:milad.roohi@unl.edu">milad.roohi@unl.edu</a></div>
-          <div><a href="https://scholar.google.com/citations?user=5jfQpTkAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a> · <a href="https://orcid.org/0000-0002-8937-3158" target="_blank" rel="noopener">ORCID</a></div>
-          <div>Chair, ASCE Objective Resilience Committee</div>
-        </div>
-      </aside>
-    </div>
-
-    <div class="stats" aria-label="Lab snapshot">
-      <div class="stat"><strong>52</strong><span>works (print &amp; in review)</span></div>
-      <div class="stat"><strong>430</strong><span>citations (Scholar, Jun 2026)</span></div>
-      <div class="stat"><strong>11</strong><span>h-index</span></div>
-      <div class="stat"><strong>80</strong><span>professional presentations</span></div>
-    </div>
+<header class="masthead">
+  <div class="container masthead-inner">
+    <a class="brand" href="#top">SiRIUS Lab <small>UNL</small></a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks">
+      <span class="bars" aria-hidden="true"></span> Menu
+    </button>
+    <nav aria-label="Site">
+      <ul class="nav-list" id="navLinks">
+        <li><a href="#research">Research</a></li>
+        <li><a href="#funding">Funding</a></li>
+        <li><a href="#publications">Publications</a></li>
+        <li><a href="#news">News</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a class="nav-cta" href="#join">Join the lab</a></li>
+      </ul>
+    </nav>
   </div>
 </header>
 
-<section id="research">
+<main id="main">
+
+<!-- Introduction ========================================================= -->
+<section class="intro" aria-labelledby="intro-heading">
+  <div class="container intro-grid">
+    <div>
+      <p class="eyebrow">Smart Resilient Infrastructure and Urban Systems · University of Nebraska–Lincoln</p>
+      <h1 id="intro-heading">Milad Roohi</h1>
+      <p class="role">Assistant Professor, Durham School of Architectural Engineering and Construction. Director of the SiRIUS Lab.</p>
+      <p class="lead">
+        The SiRIUS Lab studies how buildings, lifelines, and communities withstand and recover from earthquakes,
+        extreme wind, flooding, and other hazards. We build digital twins and sensing methods for individual
+        structures, community-scale resilience models, and open tools that planners and engineers can run themselves.
+      </p>
+      <div class="intro-actions">
+        <a class="btn btn-primary" href="#research">Research areas</a>
+        <a class="btn" href="#publications">Publications</a>
+        <a class="btn" href="#join">Join the lab</a>
+      </div>
+      <ul class="contact-row" aria-label="Contact and profiles">
+        <li><a href="mailto:milad.roohi@unl.edu">milad.roohi@unl.edu</a></li>
+        <li><a href="https://scholar.google.com/citations?user=5jfQpTkAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a></li>
+        <li><a href="https://orcid.org/0000-0002-8937-3158" target="_blank" rel="noopener">ORCID</a></li>
+        <li><a href="https://sirius.unl.edu/" target="_blank" rel="noopener">Lab site at UNL</a></li>
+      </ul>
+    </div>
+    <figure class="portrait">
+      <img src="assets/milad-roohi.jpg" alt="Portrait of Milad Roohi" width="600" height="800" fetchpriority="high">
+      <figcaption>
+        <strong>Milad Roohi, Ph.D.</strong>
+        College of Engineering Teaching Fellow. Chair, ASCE Objective Resilience Committee.
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- Research ============================================================= -->
+<section class="section" id="research" aria-labelledby="research-heading">
   <div class="container">
     <div class="section-head">
-      <p class="eyebrow">What we work on</p>
-      <h2>Four research areas</h2>
-      <p>
-        SiRIUS studies how buildings and communities withstand and recover from earthquakes, wind, flood, and other hazards.
-        Start with a research area below, or jump to sponsors and papers.
-      </p>
-      <div class="jump-links">
-        <a class="primary" href="#funding">Funded projects →</a>
-        <a href="#publications">Selected publications →</a>
-        <a href="https://tools.in-core.org/" target="_blank" rel="noopener">IN-CORE tools ↗</a>
-        <a href="https://sirius.unl.edu/research/" target="_blank" rel="noopener">Full UNL research page ↗</a>
+      <div>
+        <p class="eyebrow">Research</p>
+        <h2 id="research-heading">Four research areas</h2>
+      </div>
+      <div>
+        <p>
+          Our work moves from the individual instrumented building to the community and the networks that connect it.
+          Each area below expands to show its topics, sponsors, and representative papers.
+        </p>
+        <p>See also the <a href="https://sirius.unl.edu/research/" target="_blank" rel="noopener">full research page at UNL</a> and the <a href="https://tools.in-core.org/" target="_blank" rel="noopener">IN-CORE tools</a>.</p>
       </div>
     </div>
 
-    <div class="research-categories">
-      <article class="research-cat" id="theme-dt-shm">
-        <div class="research-cat-head">
-          <h3>Digital twins &amp; structural health</h3>
-          <span class="status-pill active">Active</span>
-        </div>
-        <p class="cat-lead">Physics-based observers and model–data fusion for instrumented buildings when sensing is sparse.</p>
-        <div class="research-item">
-          <div class="r-num">01</div>
-          <div>
-            <h3>Asset digital twins &amp; SHM</h3>
-            <p>Damage, energy, and decision support via Bayesian / Kalman observers, performance-based post-event assessment, and full-scale validation.</p>
-            <div class="tag-row"><span class="tag">Sparse sensing</span><span class="tag">Model–data fusion</span><span class="tag">Full-scale validation</span></div>
-            <div class="meta-row"><span class="meta-label">Funding</span>
-              <a href="#fund-nasa-epscor">NASA EPSCoR sensing</a><span class="sep">·</span>
-              <a href="#fund-durham-seed">Durham seed (MEMS / DT)</a>
-            </div>
-            <div class="meta-row"><span class="meta-label">Papers</span>
-              <a href="#pub-jem-2021">J. Eng. Mech. 2021</a><span class="sep">·</span>
-              <a href="#pub-mssp-2021">MSSP 2021</a><span class="sep">·</span>
-              <a href="#pub-jcshm-2020">JCSHM 2020</a><span class="sep">·</span>
-              <a href="#pub-jobe-2022">J. Build. Eng. 2022</a>
-            </div>
+    <ul class="areas">
+      <li>
+        <details class="area" id="theme-dt-shm">
+          <summary>
+            <span class="area-num" aria-hidden="true">I</span>
+            <span class="area-title">
+              <h3>Digital twins and structural health monitoring</h3>
+              <p>Physics-based observers and model–data fusion for instrumented buildings when sensing is sparse.</p>
+              <span class="area-topics"><span>Asset digital twins and SHM</span></span>
+            </span>
+            <span class="area-side">
+              <span class="status status-active">Active</span>
+              <span class="disclosure-icon" aria-hidden="true"></span>
+            </span>
+          </summary>
+          <div class="area-body">
+            <ul class="topics">
+              <li class="topic">
+                <h4><span>01</span>Asset digital twins and SHM</h4>
+                <p>Damage, energy, and decision support via Bayesian / Kalman observers, performance-based post-event assessment, and full-scale validation.</p>
+                <ul class="tags" aria-label="Keywords"><li>Sparse sensing</li><li>Model–data fusion</li><li>Full-scale validation</li></ul>
+                <dl class="meta">
+                  <dt>Funding</dt>
+                  <dd><a href="#fund-nasa-epscor">NASA EPSCoR sensing</a><a href="#fund-durham-seed">Durham seed (MEMS / DT)</a></dd>
+                  <dt>Papers</dt>
+                  <dd><a href="#pub-jem-2021">J. Eng. Mech. 2021</a><a href="#pub-mssp-2021">MSSP 2021</a><a href="#pub-jcshm-2020">JCSHM 2020</a><a href="#pub-jobe-2022">J. Build. Eng. 2022</a></dd>
+                </dl>
+              </li>
+            </ul>
           </div>
-        </div>
-      </article>
+        </details>
+      </li>
 
-      <article class="research-cat" id="theme-community">
-        <div class="research-cat-head">
-          <h3>Community resilience &amp; open platforms</h3>
-          <span class="status-pill active">Active</span>
-        </div>
-        <p class="cat-lead">Portfolio functional recovery, inventory uncertainty, and open tools planners can actually run.</p>
-        <div class="open-links">
-          <a href="https://tools.in-core.org/" target="_blank" rel="noopener">IN-CORE tools →</a>
-          <a href="https://tools.in-core.org/doc/incore/introduction.html" target="_blank" rel="noopener">IN-CORE docs →</a>
-          <a href="https://github.com/IN-CORE" target="_blank" rel="noopener">IN-CORE on GitHub →</a>
-          <a href="#funding">All funded projects →</a>
-        </div>
-        <div class="research-item">
-          <div class="r-num">02</div>
-          <div>
-            <h3>Portfolio Bayesian updating &amp; functional recovery</h3>
-            <p>From uncertain inventories to community recovery metrics and retrofit prioritization under seismic and multi-hazard risk.</p>
-            <div class="tag-row"><span class="tag">Functional recovery</span><span class="tag">Retrofit prioritization</span></div>
-            <div class="meta-row"><span class="meta-label">Funding</span>
-              <a href="#fund-nist-incore">NIST / IN-CORE PREP</a><span class="sep">·</span>
-              <a href="#fund-nsf-pose">NSF POSE Phase II</a>
+      <li>
+        <details class="area" id="theme-community">
+          <summary>
+            <span class="area-num" aria-hidden="true">II</span>
+            <span class="area-title">
+              <h3>Community resilience and open platforms</h3>
+              <p>Portfolio functional recovery, inventory uncertainty, and open tools planners can actually run.</p>
+              <span class="area-topics"><span>Portfolio Bayesian updating and functional recovery</span><span>Building inventory and exposure uncertainty</span><span>IN-CORE and open resilience platforms</span></span>
+            </span>
+            <span class="area-side">
+              <span class="status status-active">Active</span>
+              <span class="disclosure-icon" aria-hidden="true"></span>
+            </span>
+          </summary>
+          <div class="area-body">
+            <div class="area-links">
+              <a href="https://tools.in-core.org/" target="_blank" rel="noopener">IN-CORE tools</a>
+              <a href="https://tools.in-core.org/doc/incore/introduction.html" target="_blank" rel="noopener">IN-CORE documentation</a>
+              <a href="https://github.com/IN-CORE" target="_blank" rel="noopener">IN-CORE on GitHub</a>
+              <a href="#funding">All funded projects</a>
             </div>
-            <div class="meta-row"><span class="meta-label">Papers</span>
-              <a href="#pub-ijdrr-2024-sediek">IJDRR 2024 (retrofit GA)</a><span class="sep">·</span>
-              <a href="#pub-risk-2024-sediek">ASCE-ASME Risk 2024</a><span class="sep">·</span>
-              <a href="#pub-rcns-2024">Resilient Cities 2024</a>
-            </div>
+            <ul class="topics">
+              <li class="topic">
+                <h4><span>02</span>Portfolio Bayesian updating and functional recovery</h4>
+                <p>From uncertain inventories to community recovery metrics and retrofit prioritization under seismic and multi-hazard risk.</p>
+                <ul class="tags" aria-label="Keywords"><li>Functional recovery</li><li>Retrofit prioritization</li></ul>
+                <dl class="meta">
+                  <dt>Funding</dt>
+                  <dd><a href="#fund-nist-incore">NIST / IN-CORE PREP</a><a href="#fund-nsf-pose">NSF POSE Phase II</a></dd>
+                  <dt>Papers</dt>
+                  <dd><a href="#pub-ijdrr-2024-sediek">IJDRR 2024 (retrofit GA)</a><a href="#pub-risk-2024-sediek">ASCE-ASME Risk 2024</a><a href="#pub-rcns-2024">Resilient Cities 2024</a></dd>
+                </dl>
+              </li>
+              <li class="topic">
+                <h4><span>03</span>Building inventory and exposure uncertainty</h4>
+                <p>ML and Bayesian imputation so resilience metrics are not dominated by missing national inventory attributes.</p>
+                <ul class="tags" aria-label="Keywords"><li>Inventory gaps</li><li>Uncertainty quantification</li></ul>
+                <dl class="meta">
+                  <dt>Funding</dt>
+                  <dd><a href="#fund-nist-incore">NIST Center / IN-CORE</a><a href="#fund-durham-seed">Durham DT VV&amp;UQ seed</a></dd>
+                  <dt>Papers</dt>
+                  <dd><a href="#pub-ijdrr-2026-ghasemi">IJDRR 2026 (imputation)</a><a href="#pub-sie-2021">Struct. Infrastruct. Eng. 2021</a></dd>
+                </dl>
+              </li>
+              <li class="topic">
+                <h4><span>04</span>IN-CORE and open resilience platforms</h4>
+                <p>Use-inspired testbeds and NSF POSE open-source ecosystem work so community models become decision tools.</p>
+                <ul class="tags" aria-label="Keywords"><li>Open-source tools</li><li>Community testbeds</li></ul>
+                <dl class="meta">
+                  <dt>Funding</dt>
+                  <dd><a href="#fund-nsf-pose">NSF POSE Phase II (2026–2028)</a><a href="#fund-nist-incore">NIST PREP / IN-CORE</a></dd>
+                  <dt>Papers</dt>
+                  <dd><a href="#pub-rcns-2024">Resilient Cities 2024</a><a href="#pub-sei-2024-makhoul">Struct. Eng. Int. 2024</a></dd>
+                  <dt>Tools</dt>
+                  <dd><a href="https://tools.in-core.org/" target="_blank" rel="noopener">tools.in-core.org</a><a href="https://github.com/IN-CORE" target="_blank" rel="noopener">github.com/IN-CORE</a></dd>
+                </dl>
+              </li>
+            </ul>
           </div>
-        </div>
-        <div class="research-item">
-          <div class="r-num">03</div>
-          <div>
-            <h3>Building inventory &amp; exposure uncertainty</h3>
-            <p>ML and Bayesian imputation so resilience metrics are not dominated by missing national inventory attributes.</p>
-            <div class="tag-row"><span class="tag">Inventory gaps</span><span class="tag">Uncertainty quantification</span></div>
-            <div class="meta-row"><span class="meta-label">Funding</span>
-              <a href="#fund-nist-incore">NIST Center / IN-CORE</a><span class="sep">·</span>
-              <a href="#fund-durham-seed">Durham DT VV&amp;UQ seed</a>
-            </div>
-            <div class="meta-row"><span class="meta-label">Papers</span>
-              <a href="#pub-ijdrr-2026-ghasemi">IJDRR 2026 (imputation)</a><span class="sep">·</span>
-              <a href="#pub-sie-2021">Struct. Infrastruct. Eng. 2021</a>
-            </div>
-          </div>
-        </div>
-        <div class="research-item">
-          <div class="r-num">04</div>
-          <div>
-            <h3>IN-CORE &amp; open resilience platforms</h3>
-            <p>Use-inspired testbeds and NSF POSE open-source ecosystem work so community models become decision tools.</p>
-            <div class="tag-row"><span class="tag">Open-source tools</span><span class="tag">Community testbeds</span></div>
-            <div class="meta-row"><span class="meta-label">Funding</span>
-              <a href="#fund-nsf-pose">NSF POSE Phase II (2026–2028)</a><span class="sep">·</span>
-              <a href="#fund-nist-incore">NIST PREP / IN-CORE</a>
-            </div>
-            <div class="meta-row"><span class="meta-label">Papers</span>
-              <a href="#pub-rcns-2024">Resilient Cities 2024</a><span class="sep">·</span>
-              <a href="#pub-sei-2024-makhoul">Struct. Eng. Int. 2024</a>
-            </div>
-            <div class="meta-row"><span class="meta-label">Tools</span>
-              <a href="https://tools.in-core.org/" target="_blank" rel="noopener">tools.in-core.org</a><span class="sep">·</span>
-              <a href="https://github.com/IN-CORE" target="_blank" rel="noopener">github.com/IN-CORE</a>
-            </div>
-          </div>
-        </div>
-      </article>
+        </details>
+      </li>
 
-      <article class="research-cat" id="theme-multihazard">
-        <div class="research-cat-head">
-          <h3>Multi-hazard community systems</h3>
-          <span class="status-pill active">Active</span>
-        </div>
-        <p class="cat-lead">Tornado / extreme wind, cascading lifelines, and equity-centered community decision support.</p>
-        <div class="research-item">
-          <div class="r-num">05</div>
-          <div>
-            <h3>Tornado &amp; extreme-wind resilience</h3>
-            <p>Hazard-faithful wind/tornado community models and equity-centered planning for Plains and tribal communities.</p>
-            <div class="tag-row"><span class="tag">Tornado / wind</span><span class="tag">Post-event data</span></div>
-            <div class="meta-row"><span class="meta-label">Funding</span>
-              <a href="#fund-nsf-civic">NSF CIVIC-PG (tribal wind)</a><span class="sep">·</span>
-              <a href="#fund-msu-civic">MSU Civic Science Media</a><span class="sep">·</span>
-              <a href="#fund-grand-challenges">UNL Grand Challenges</a>
-            </div>
-            <div class="meta-row"><span class="meta-label">Papers</span>
-              <a href="#publications">See Scholar + under-review tornado models</a>
-            </div>
+      <li>
+        <details class="area" id="theme-multihazard">
+          <summary>
+            <span class="area-num" aria-hidden="true">III</span>
+            <span class="area-title">
+              <h3>Multi-hazard community systems</h3>
+              <p>Tornado and extreme wind, cascading lifelines, and equity-centered community decision support.</p>
+              <span class="area-topics"><span>Tornado and extreme-wind resilience</span><span>Cascading multi-system consequences</span></span>
+            </span>
+            <span class="area-side">
+              <span class="status status-active">Active</span>
+              <span class="disclosure-icon" aria-hidden="true"></span>
+            </span>
+          </summary>
+          <div class="area-body">
+            <ul class="topics">
+              <li class="topic">
+                <h4><span>05</span>Tornado and extreme-wind resilience</h4>
+                <p>Hazard-faithful wind and tornado community models and equity-centered planning for Plains and tribal communities.</p>
+                <ul class="tags" aria-label="Keywords"><li>Tornado / wind</li><li>Post-event data</li></ul>
+                <dl class="meta">
+                  <dt>Funding</dt>
+                  <dd><a href="#fund-nsf-civic">NSF CIVIC-PG (tribal wind)</a><a href="#fund-msu-civic">MSU Civic Science Media</a><a href="#fund-grand-challenges">UNL Grand Challenges</a></dd>
+                  <dt>Papers</dt>
+                  <dd><a href="#publications">See Scholar and under-review tornado models</a></dd>
+                </dl>
+              </li>
+              <li class="topic">
+                <h4><span>06</span>Cascading multi-system consequences</h4>
+                <p>Hospitals, lifelines, and services failing and recovering together, including a year-long Hatay investigation after the 2023 Türkiye earthquakes.</p>
+                <ul class="tags" aria-label="Keywords"><li>Hospital networks</li><li>Lifeline interdependency</li></ul>
+                <dl class="meta">
+                  <dt>Funding</dt>
+                  <dd><a href="#fund-nist-incore">NIST community resilience line</a><a href="#fund-unmc">UNL–UNMC compounding hazards</a></dd>
+                  <dt>Papers</dt>
+                  <dd><a href="#pub-jse-2025-hatay">J. Struct. Eng. 2025 (Editor’s Choice)</a><a href="#pub-sei-2024-makhoul">Struct. Eng. Int. 2024</a></dd>
+                </dl>
+              </li>
+            </ul>
           </div>
-        </div>
-        <div class="research-item">
-          <div class="r-num">06</div>
-          <div>
-            <h3>Cascading multi-system consequences</h3>
-            <p>Hospitals, lifelines, and services failing and recovering together—including year-long Hatay investigation after the 2023 Türkiye earthquakes.</p>
-            <div class="tag-row"><span class="tag">Hospital networks</span><span class="tag">Lifeline interdependency</span></div>
-            <div class="meta-row"><span class="meta-label">Funding</span>
-              <a href="#fund-nist-incore">NIST community resilience line</a><span class="sep">·</span>
-              <a href="#fund-unmc">UNL–UNMC compounding hazards</a>
-            </div>
-            <div class="meta-row"><span class="meta-label">Papers</span>
-              <a href="#pub-jse-2025-hatay">J. Struct. Eng. 2025 (Editor’s Choice)</a><span class="sep">·</span>
-              <a href="#pub-sei-2024-makhoul">Struct. Eng. Int. 2024</a>
-            </div>
-          </div>
-        </div>
-      </article>
+        </details>
+      </li>
 
-      <article class="research-cat" id="theme-networks">
-        <div class="research-cat-head">
-          <h3>Networks &amp; emerging hazards</h3>
-          <span class="status-pill emerging">Emerging</span>
-        </div>
-        <p class="cat-lead">Transportation networks under flood/climate stress and incubating wildfire community resilience.</p>
-        <div class="research-item">
-          <div class="r-num">07</div>
-          <div>
-            <h3>Network &amp; transportation resilience</h3>
-            <p>Bridge and network performance under flood, seismic, and climate stressors, linked to community outcomes.</p>
-            <div class="tag-row"><span class="tag">Bridges &amp; networks</span><span class="tag">Flood &amp; climate</span></div>
-            <div class="meta-row"><span class="meta-label">Funding</span>
-              <a href="#fund-ndot">NDOT bridge–network–community</a><span class="sep">·</span>
-              <a href="#fund-matc">MATC flood resilience</a><span class="sep">·</span>
-              <a href="#fund-acrp">NASEM/TRB ACRP airports</a>
-            </div>
-            <div class="meta-row"><span class="meta-label">Papers</span>
-              <a href="#pub-sri-2023">Sustain. Resilient Infrastruct. 2023</a>
-            </div>
+      <li>
+        <details class="area" id="theme-networks">
+          <summary>
+            <span class="area-num" aria-hidden="true">IV</span>
+            <span class="area-title">
+              <h3>Networks and emerging hazards</h3>
+              <p>Transportation networks under flood and climate stress, and an emerging line on wildfire community resilience.</p>
+              <span class="area-topics"><span>Network and transportation resilience</span><span>Wildfire community resilience</span></span>
+            </span>
+            <span class="area-side">
+              <span class="status status-emerging">Emerging</span>
+              <span class="disclosure-icon" aria-hidden="true"></span>
+            </span>
+          </summary>
+          <div class="area-body">
+            <ul class="topics">
+              <li class="topic">
+                <h4><span>07</span>Network and transportation resilience</h4>
+                <p>Bridge and network performance under flood, seismic, and climate stressors, linked to community outcomes.</p>
+                <ul class="tags" aria-label="Keywords"><li>Bridges and networks</li><li>Flood and climate</li></ul>
+                <dl class="meta">
+                  <dt>Funding</dt>
+                  <dd><a href="#fund-ndot">NDOT bridge–network–community</a><a href="#fund-matc">MATC flood resilience</a><a href="#fund-acrp">NASEM/TRB ACRP airports</a></dd>
+                  <dt>Papers</dt>
+                  <dd><a href="#pub-sri-2023">Sustain. Resilient Infrastruct. 2023</a></dd>
+                </dl>
+              </li>
+              <li class="topic">
+                <h4><span>08</span>Wildfire community resilience</h4>
+                <p>Emerging line on wildfire exposure, community systems, and decision support for Plains and Midwest contexts.</p>
+                <ul class="tags" aria-label="Keywords"><li>Wildland–urban interface</li></ul>
+                <dl class="meta">
+                  <dt>Funding</dt>
+                  <dd><a href="#funding">See incubating proposals and collaborations</a></dd>
+                  <dt>Papers</dt>
+                  <dd><a href="#publications">Manuscript in review (wildfire AI)</a></dd>
+                </dl>
+              </li>
+            </ul>
           </div>
-        </div>
-        <div class="research-item">
-          <div class="r-num">08</div>
-          <div>
-            <h3>Wildfire community resilience</h3>
-            <p>Emerging line on wildfire exposure, community systems, and decision support for Plains / Midwest contexts.</p>
-            <div class="tag-row"><span class="tag">Wildland–urban interface</span></div>
-            <div class="meta-row"><span class="meta-label">Funding</span>
-              <a href="#funding">See incubating proposals / collaborations</a>
-            </div>
-            <div class="meta-row"><span class="meta-label">Papers</span>
-              <a href="#publications">Manuscript in review (wildfire AI)</a>
-            </div>
-          </div>
-        </div>
-      </article>
-    </div>
+        </details>
+      </li>
+    </ul>
   </div>
 </section>
 
-<section id="funding">
+<!-- Funding ============================================================== -->
+<section class="section" id="funding" aria-labelledby="funding-heading">
   <div class="container">
     <div class="section-head">
-      <p class="eyebrow">Funding &amp; partners</p>
-      <h2>Selected sponsored projects</h2>
-      <p>Each card links to the related research theme and representative publications. Full agency list also on <a href="https://sirius.unl.edu/research/" target="_blank" rel="noopener" style="color:var(--teal);font-weight:600;text-decoration:underline">sirius.unl.edu/research</a>.</p>
+      <div>
+        <p class="eyebrow">Funding and partners</p>
+        <h2 id="funding-heading">Sponsored projects</h2>
+      </div>
+      <p>Each project links to its research area and representative publications. The full agency list is also on <a href="https://sirius.unl.edu/research/" target="_blank" rel="noopener">sirius.unl.edu/research</a>.</p>
     </div>
-    <div class="funding-grid">
-      <article class="funding-card" id="fund-nsf-pose">
-        <p class="agency">NSF · 2026–2028</p>
+
+    <ul class="funding-list">
+      <li class="grant" id="fund-nsf-pose">
+        <p class="sponsor">NSF · 2026–2028</p>
         <h3>POSE Phase II — IN-CORE open-source ecosystem</h3>
         <p>Open cyberinfrastructure and research ecosystem for interdependent networked community resilience modeling.</p>
-        <div class="f-links">
-          <a href="#theme-community">Theme →</a>
-          <a href="#pub-rcns-2024">Related paper →</a>
-          <a href="https://tools.in-core.org/" target="_blank" rel="noopener">IN-CORE →</a>
-        </div>
-      </article>
-      <article class="funding-card" id="fund-nsf-civic">
-        <p class="agency">NSF CIVIC-PG · 2024–2025</p>
+        <p class="grant-links"><a href="#theme-community">Research area</a><a href="#pub-rcns-2024">Related paper</a><a href="https://tools.in-core.org/" target="_blank" rel="noopener">IN-CORE</a></p>
+      </li>
+      <li class="grant" id="fund-nsf-civic">
+        <p class="sponsor">NSF CIVIC-PG · 2024–2025</p>
         <h3>Tribal community resilience to extreme wind</h3>
         <p>Equity-centered, multidimensional engineering–social–economic framework for extreme-wind planning.</p>
-        <div class="f-links">
-          <a href="#theme-multihazard">Theme →</a>
-          <a href="#publications">Publications →</a>
-        </div>
-      </article>
-      <article class="funding-card" id="fund-nist-incore">
-        <p class="agency">NIST · IN-CORE / PREP</p>
-        <h3>Community functional recovery &amp; decision support</h3>
+        <p class="grant-links"><a href="#theme-multihazard">Research area</a><a href="#publications">Publications</a></p>
+      </li>
+      <li class="grant" id="fund-nist-incore">
+        <p class="sponsor">NIST · IN-CORE / PREP</p>
+        <h3>Community functional recovery and decision support</h3>
         <p>Multi-disciplinary resilience modeling, inventory uncertainty, and community applications (e.g., Salt Lake, Memphis, LA County).</p>
-        <div class="f-links">
-          <a href="#theme-community">Theme →</a>
-          <a href="#pub-rcns-2024">Resilient Cities 2024 →</a>
-          <a href="#pub-ijdrr-2026-ghasemi">IJDRR 2026 →</a>
-        </div>
-      </article>
-      <article class="funding-card" id="fund-ndot">
-        <p class="agency">NDOT · 2023–2025</p>
-        <h3>Bridge, transportation network &amp; community resilience</h3>
+        <p class="grant-links"><a href="#theme-community">Research area</a><a href="#pub-rcns-2024">Resilient Cities 2024</a><a href="#pub-ijdrr-2026-ghasemi">IJDRR 2026</a></p>
+      </li>
+      <li class="grant" id="fund-ndot">
+        <p class="sponsor">NDOT · 2023–2025</p>
+        <h3>Bridge, transportation network, and community resilience</h3>
         <p>Systems framework linking bridge damage, network disruption, and community impacts for Nebraska investment planning.</p>
-        <div class="f-links">
-          <a href="#theme-networks">Theme →</a>
-          <a href="#pub-sri-2023">Related paper →</a>
-        </div>
-      </article>
-      <article class="funding-card" id="fund-matc">
-        <p class="agency">MATC · 2024–2025</p>
+        <p class="grant-links"><a href="#theme-networks">Research area</a><a href="#pub-sri-2023">Related paper</a></p>
+      </li>
+      <li class="grant" id="fund-matc">
+        <p class="sponsor">MATC · 2024–2025</p>
         <h3>Equitable flood resilience for Nebraska transportation</h3>
         <p>Flood and climate stressors on transportation systems with resilience-informed mitigation strategies.</p>
-        <div class="f-links">
-          <a href="#theme-networks">Theme →</a>
-        </div>
-      </article>
-      <article class="funding-card" id="fund-acrp">
-        <p class="agency">NASEM / TRB ACRP · 2026–2027</p>
+        <p class="grant-links"><a href="#theme-networks">Research area</a></p>
+      </li>
+      <li class="grant" id="fund-acrp">
+        <p class="sponsor">NASEM / TRB ACRP · 2026–2027</p>
         <h3>Weather-resilient airport infrastructure investment</h3>
         <p>Practitioner guidance for integrating weather resilience into airport planning decisions.</p>
-        <div class="f-links">
-          <a href="#theme-networks">Theme →</a>
-        </div>
-      </article>
-      <article class="funding-card" id="fund-nasa-epscor">
-        <p class="agency">NASA EPSCoR · 2024–2026</p>
-        <h3>Advanced sensing &amp; smart environments</h3>
+        <p class="grant-links"><a href="#theme-networks">Research area</a></p>
+      </li>
+      <li class="grant" id="fund-nasa-epscor">
+        <p class="sponsor">NASA EPSCoR · 2024–2026</p>
+        <h3>Advanced sensing and smart environments</h3>
         <p>Sensing and research infrastructure supporting monitoring, data integration, and smart infrastructure applications.</p>
-        <div class="f-links">
-          <a href="#theme-dt-shm">Theme →</a>
-          <a href="#pub-jem-2021">JEM 2021 →</a>
-        </div>
-      </article>
-      <article class="funding-card" id="fund-msu-civic">
-        <p class="agency">MSU Civic Science Media · 2025–2027</p>
+        <p class="grant-links"><a href="#theme-dt-shm">Research area</a><a href="#pub-jem-2021">JEM 2021</a></p>
+      </li>
+      <li class="grant" id="fund-msu-civic">
+        <p class="sponsor">MSU Civic Science Media · 2025–2027</p>
         <h3>Tornado preparedness communication (Elkhorn, NE)</h3>
         <p>Civic-science and media-engagement methods for tornado risk communication after the Elkhorn tornado.</p>
-        <div class="f-links">
-          <a href="#theme-multihazard">Theme →</a>
-        </div>
-      </article>
-      <article class="funding-card" id="fund-grand-challenges">
-        <p class="agency">UNL Grand Challenges · 2024–2025</p>
+        <p class="grant-links"><a href="#theme-multihazard">Research area</a></p>
+      </li>
+      <li class="grant" id="fund-grand-challenges">
+        <p class="sponsor">UNL Grand Challenges · 2024–2025</p>
         <h3>Climate Resilient Heartland</h3>
         <p>AI-enabled tools for equitable risk reduction across interconnected rural and urban systems.</p>
-        <div class="f-links">
-          <a href="#theme-multihazard">Theme →</a>
-        </div>
-      </article>
-      <article class="funding-card" id="fund-durham-seed">
-        <p class="agency">UNL Durham School seeds</p>
+        <p class="grant-links"><a href="#theme-multihazard">Research area</a></p>
+      </li>
+      <li class="grant" id="fund-durham-seed">
+        <p class="sponsor">UNL Durham School seeds</p>
         <h3>Digital twins VV&amp;UQ · bio-inspired MEMS sensing</h3>
         <p>Data-driven digital-twin frameworks with verification/validation/UQ, and low-cost sensing for post-earthquake assessment.</p>
-        <div class="f-links">
-          <a href="#theme-dt-shm">SHM theme →</a>
-          <a href="#theme-community">Inventories →</a>
-        </div>
-      </article>
-      <article class="funding-card" id="fund-unmc">
-        <p class="agency">UNL NRI / Collaboration · 2026–2027</p>
+        <p class="grant-links"><a href="#theme-dt-shm">SHM research area</a><a href="#theme-community">Inventories</a></p>
+      </li>
+      <li class="grant" id="fund-unmc">
+        <p class="sponsor">UNL NRI / Collaboration · 2026–2027</p>
         <h3>Infrastructure–public health under compounding hazards</h3>
         <p>Integrated modeling of infrastructure and public-health recovery with University of Nebraska Medical Center partners.</p>
-        <div class="f-links">
-          <a href="#theme-multihazard">Theme →</a>
-          <a href="#pub-jse-2025-hatay">Hatay JSE 2025 →</a>
-        </div>
-      </article>
-    </div>
+        <p class="grant-links"><a href="#theme-multihazard">Research area</a><a href="#pub-jse-2025-hatay">Hatay JSE 2025</a></p>
+      </li>
+    </ul>
   </div>
 </section>
 
-<section id="publications" style="background:var(--white); border-block:1px solid var(--line);">
+<!-- Publications ========================================================= -->
+<section class="section" id="publications" aria-labelledby="publications-heading">
   <div class="container">
     <div class="section-head">
-      <p class="eyebrow">Selected publications</p>
-      <h2>Recent journal work &amp; highlights</h2>
-      <p>Synced from CV (June 23, 2026). Each entry links back to its <a href="#research" style="color:var(--teal);font-weight:600;text-decoration:underline">research theme</a> and <a href="#funding" style="color:var(--teal);font-weight:600;text-decoration:underline">funding</a> where relevant.</p>
-    </div>
-    <div class="pub-toolbar">
-      <a class="btn btn-primary" style="background:var(--teal);color:#fff" href="https://scholar.google.com/citations?user=5jfQpTkAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar →</a>
-      <a class="btn" style="border:1px solid var(--line)" href="https://sirius.unl.edu/publications/" target="_blank" rel="noopener">Lab publications page</a>
-    </div>
-
-    <div class="pub-year"><h3>2026</h3>
-      <article class="pub" id="pub-ijdrr-2026-ghasemi">
-        <div>
-          <h4>Integrated Data Imputation of National Inventories for Bridging Information Gaps and Outcome Risk Uncertainty in Community Resilience Modeling</h4>
-          <p class="authors">Ghasemi, S., Roohi, M., Sanderson, D., Sediek, O., &amp; van de Lindt, J.</p>
-          <p class="venue">International Journal of Disaster Risk Reduction, 106077</p>
-          <p class="pub-theme">Theme: <a href="#theme-community">Building inventories</a> · Funding: <a href="#fund-nist-incore">NIST / IN-CORE</a></p>
+      <div>
+        <p class="eyebrow">Selected publications</p>
+        <h2 id="publications-heading">Recent journal work and highlights</h2>
+      </div>
+      <div>
+        <p>Synced from the CV on June 23, 2026. Each entry links back to its <a href="#research">research area</a> and <a href="#funding">funding</a> where relevant.</p>
+        <div class="pub-external">
+          <a href="https://scholar.google.com/citations?user=5jfQpTkAAAAJ&amp;hl=en" target="_blank" rel="noopener">Full list on Google Scholar</a>
+          <a href="https://sirius.unl.edu/publications/" target="_blank" rel="noopener">Lab publications page</a>
         </div>
-        <a class="pub-doi" href="https://doi.org/10.1016/j.ijdrr.2026.106077" target="_blank" rel="noopener">DOI</a>
-      </article>
-      <article class="pub" id="pub-nhr-2026-zannat">
-        <div>
-          <h4>Integrating ML-Based Reverse Engineering of CGE Models with Optimization for Enhancing Community Resilience</h4>
-          <p class="authors">Zannat, N. T., Sen Gupta, H., Ghasemi, S., Nicholson, C. D., Cutler, H., González, A. D., &amp; Roohi, M.</p>
-          <p class="venue">Natural Hazards Review (ASCE) — Accepted</p>
-          <p class="pub-theme">Theme: <a href="#theme-community">Community resilience</a> · Funding: <a href="#fund-nist-incore">NIST / related</a></p>
-        </div>
-        <span class="pub-doi">Accepted</span>
-      </article>
+      </div>
     </div>
 
-    <div class="pub-year"><h3>2025</h3>
-      <article class="pub" id="pub-jse-2025-hatay">
-        <div>
-          <h4>Hospital Network Resilience in Hatay Following the 2023 Cascading Earthquakes in Türkiye: A Year-Long Investigation</h4>
-          <p class="authors">Roohi, M., Deniz, D., &amp; Cheraghzade, M.</p>
-          <p class="venue">Journal of Structural Engineering, 151(5), 05025001</p>
-          <span class="badge">Editor’s Choice</span>
-          <p class="pub-theme">Theme: <a href="#theme-multihazard">Cascading systems</a> · Funding: <a href="#fund-unmc">UNL–UNMC / community resilience</a></p>
+    <form class="pub-tools" id="pubTools" hidden role="search" aria-label="Filter publications" onsubmit="return false;">
+      <div class="search-field">
+        <label for="pubSearch">Search titles, authors, venues</label>
+        <div class="field">
+          <input type="search" id="pubSearch" name="q" placeholder="e.g. Hatay, inventory, Sediek" autocomplete="off">
         </div>
-        <a class="pub-doi" href="https://doi.org/10.1061/JSENDH.STENG-13964" target="_blank" rel="noopener">DOI</a>
-      </article>
+      </div>
+      <div class="year-filter" role="group" aria-labelledby="yearLabel">
+        <span id="yearLabel">Year</span>
+        <div class="chips">
+          <button type="button" class="chip" data-year="all" aria-pressed="true">All</button>
+          <button type="button" class="chip" data-year="2026" aria-pressed="false">2026</button>
+          <button type="button" class="chip" data-year="2025" aria-pressed="false">2025</button>
+          <button type="button" class="chip" data-year="2024" aria-pressed="false">2024</button>
+          <button type="button" class="chip" data-year="earlier" aria-pressed="false">2020–2023</button>
+        </div>
+      </div>
+      <div class="pub-status">
+        <span id="pubCount" role="status" aria-live="polite">Showing 13 of 13 publications</span>
+        <button type="button" class="btn-link" id="pubReset" hidden>Clear filters</button>
+      </div>
+    </form>
+
+    <div class="pub-year" data-year="2026">
+      <h3>2026</h3>
+      <ul class="pubs">
+        <li class="pub" id="pub-ijdrr-2026-ghasemi" data-year="2026">
+          <div>
+            <h4>Integrated Data Imputation of National Inventories for Bridging Information Gaps and Outcome Risk Uncertainty in Community Resilience Modeling</h4>
+            <p class="authors">Ghasemi, S., Roohi, M., Sanderson, D., Sediek, O., &amp; van de Lindt, J.</p>
+            <p class="venue">International Journal of Disaster Risk Reduction, 106077</p>
+            <p class="pub-links"><span class="lbl">Area</span><a href="#theme-community">Building inventories</a><span class="lbl">Funding</span><a href="#fund-nist-incore">NIST / IN-CORE</a></p>
+          </div>
+          <a class="doi" href="https://doi.org/10.1016/j.ijdrr.2026.106077" target="_blank" rel="noopener">DOI</a>
+        </li>
+        <li class="pub" id="pub-nhr-2026-zannat" data-year="2026">
+          <div>
+            <h4>Integrating ML-Based Reverse Engineering of CGE Models with Optimization for Enhancing Community Resilience</h4>
+            <p class="authors">Zannat, N. T., Sen Gupta, H., Ghasemi, S., Nicholson, C. D., Cutler, H., González, A. D., &amp; Roohi, M.</p>
+            <p class="venue">Natural Hazards Review (ASCE) — Accepted</p>
+            <p class="pub-links"><span class="lbl">Area</span><a href="#theme-community">Community resilience</a><span class="lbl">Funding</span><a href="#fund-nist-incore">NIST / related</a></p>
+          </div>
+          <span class="doi">Accepted</span>
+        </li>
+      </ul>
     </div>
 
-    <div class="pub-year"><h3>2024</h3>
-      <article class="pub" id="pub-rcns-2024">
-        <div>
-          <h4>Multi-disciplinary Seismic Resilience Modeling for Developing Mitigation Policies and Recovery Planning</h4>
-          <p class="authors">Roohi, M., Ghasemi, S., Sediek, O., Jeon, H., van de Lindt, J. W., Shields, M., Hamideh, S., &amp; Cutler, H.</p>
-          <p class="venue">Resilient Cities and Structures, 3(2), 66–84</p>
-          <p class="pub-theme">Theme: <a href="#theme-community">Community platforms</a> · Funding: <a href="#fund-nist-incore">NIST PREP</a></p>
-        </div>
-        <a class="pub-doi" href="https://doi.org/10.1016/j.rcns.2024.07.003" target="_blank" rel="noopener">DOI</a>
-      </article>
-      <article class="pub" id="pub-ijdrr-2024-sediek">
-        <div>
-          <h4>A Genetic Algorithm Framework for Seismic Retrofit of Building Portfolios to Enhance Community Resilience</h4>
-          <p class="authors">Sediek, O. A., Roohi, M., &amp; van de Lindt, J. W.</p>
-          <p class="venue">International Journal of Disaster Risk Reduction, 104570</p>
-          <p class="pub-theme">Theme: <a href="#theme-community">Community resilience</a> · Funding: <a href="#fund-nist-incore">NIST / IN-CORE</a></p>
-        </div>
-        <a class="pub-doi" href="https://doi.org/10.1016/j.ijdrr.2024.104570" target="_blank" rel="noopener">DOI</a>
-      </article>
-      <article class="pub" id="pub-risk-2024-sediek">
-        <div>
-          <h4>A Decision Support Methodology for Seismic Design Requirements of Buildings to Achieve Community-Level Resilience Metrics</h4>
-          <p class="authors">Sediek, O. A., Roohi, M., &amp; van de Lindt, J. W.</p>
-          <p class="venue">ASCE-ASME Journal of Risk and Uncertainty in Engineering Systems, Part A</p>
-          <p class="pub-theme">Theme: <a href="#theme-community">Community resilience</a> · Funding: <a href="#fund-nist-incore">NIST / IN-CORE</a></p>
-        </div>
-        <a class="pub-doi" href="https://doi.org/10.1061/AJRUA6.RUENG-1213" target="_blank" rel="noopener">DOI</a>
-      </article>
-      <article class="pub" id="pub-sei-2024-makhoul">
-        <div>
-          <h4>Seismic Resilience of Interdependent Built Environment for Integrating Structural Health Monitoring and Emerging Technologies in Decision-Making</h4>
-          <p class="authors">Makhoul, N., Roohi, M., van de Lindt, J. W., et al.</p>
-          <p class="venue">Structural Engineering International, 34(1), 19–33</p>
-          <span class="badge">IABSE Outstanding Paper 2025</span>
-          <p class="pub-theme">Theme: <a href="#theme-community">Open platforms</a> · <a href="#theme-multihazard">Cascading</a></p>
-        </div>
-        <a class="pub-doi" href="https://doi.org/10.1080/10168664.2023.2295901" target="_blank" rel="noopener">DOI</a>
-      </article>
+    <div class="pub-year" data-year="2025">
+      <h3>2025</h3>
+      <ul class="pubs">
+        <li class="pub" id="pub-jse-2025-hatay" data-year="2025">
+          <div>
+            <h4>Hospital Network Resilience in Hatay Following the 2023 Cascading Earthquakes in Türkiye: A Year-Long Investigation</h4>
+            <p class="authors">Roohi, M., Deniz, D., &amp; Cheraghzade, M.</p>
+            <p class="venue">Journal of Structural Engineering, 151(5), 05025001</p>
+            <span class="award">Editor’s Choice</span>
+            <p class="pub-links"><span class="lbl">Area</span><a href="#theme-multihazard">Cascading systems</a><span class="lbl">Funding</span><a href="#fund-unmc">UNL–UNMC / community resilience</a></p>
+          </div>
+          <a class="doi" href="https://doi.org/10.1061/JSENDH.STENG-13964" target="_blank" rel="noopener">DOI</a>
+        </li>
+      </ul>
     </div>
 
-    <div class="pub-year"><h3>Selected earlier</h3>
-      <article class="pub" id="pub-jobe-2022">
-        <div>
-          <h4>Deep Learning for Post-earthquake Structural Assessment by Accounting for Mechanics-Based Model Uncertainty</h4>
-          <p class="authors">Cheraghzade, M., &amp; Roohi, M. (2022)</p>
-          <p class="venue">Journal of Building Engineering, 57, 104837</p>
-          <p class="pub-theme">Theme: <a href="#theme-dt-shm">Digital twins &amp; SHM</a></p>
-        </div>
-        <a class="pub-doi" href="https://doi.org/10.1016/j.jobe.2022.104837" target="_blank" rel="noopener">DOI</a>
-      </article>
-      <article class="pub" id="pub-jem-2021">
-        <div>
-          <h4>Reconstructing Element-by-Element Dissipated Hysteretic Energy in Instrumented Buildings: Application to the Van Nuys Hotel Testbed</h4>
-          <p class="authors">Roohi, M., Hernandez, E. M., &amp; Rosowsky, D. V. (2021)</p>
-          <p class="venue">Journal of Engineering Mechanics, 147(1), 04020141</p>
-          <span class="badge">EOS OpenSees Award 2025</span>
-          <p class="pub-theme">Theme: <a href="#theme-dt-shm">Digital twins &amp; SHM</a> · Funding: <a href="#fund-nasa-epscor">NASA EPSCoR / SHM line</a></p>
-        </div>
-        <a class="pub-doi" href="https://doi.org/10.1061/(ASCE)EM.1943-7889.0001864" target="_blank" rel="noopener">DOI</a>
-      </article>
-      <article class="pub" id="pub-mssp-2021">
-        <div>
-          <h4>An Extended Model-Based Observer for State Estimation in Nonlinear Hysteretic Structural Systems</h4>
-          <p class="authors">Roohi, M., Erazo, K., Rosowsky, D. V., &amp; Hernandez, E. M. (2021)</p>
-          <p class="venue">Mechanical Systems and Signal Processing, 146, 107015</p>
-          <p class="pub-theme">Theme: <a href="#theme-dt-shm">Digital twins &amp; SHM</a></p>
-        </div>
-        <a class="pub-doi" href="https://doi.org/10.1016/j.ymssp.2020.107015" target="_blank" rel="noopener">DOI</a>
-      </article>
-      <article class="pub" id="pub-jcshm-2020">
-        <div>
-          <h4>Performance-Based Post-Earthquake Decision-Making for Instrumented Buildings</h4>
-          <p class="authors">Roohi, M., &amp; Hernandez, E. M. (2020)</p>
-          <p class="venue">Journal of Civil Structural Health Monitoring, 10(5), 775–792</p>
-          <p class="pub-theme">Theme: <a href="#theme-dt-shm">Digital twins &amp; SHM</a></p>
-        </div>
-        <a class="pub-doi" href="https://doi.org/10.1007/s13349-020-00416-1" target="_blank" rel="noopener">DOI</a>
-      </article>
-      <article class="pub" id="pub-sie-2021">
-        <div>
-          <h4>Implication of Building Inventory Accuracy on Physical and Socio-economic Resilience Metrics for Informed Decision-Making in Natural Hazards</h4>
-          <p class="authors">Roohi, M., van de Lindt, J. W., Rosenheim, N., Hu, Y., &amp; Cutler, H. (2021)</p>
-          <p class="venue">Structure and Infrastructure Engineering, 17(4), 534–554</p>
-          <p class="pub-theme">Theme: <a href="#theme-community">Building inventories</a> · Funding: <a href="#fund-nist-incore">NIST / IN-CORE</a></p>
-        </div>
-        <a class="pub-doi" href="https://doi.org/10.1080/15732479.2020.1845753" target="_blank" rel="noopener">DOI</a>
-      </article>
-      <article class="pub" id="pub-sri-2023">
-        <div>
-          <h4>Probabilistic Seismic Multi-Hazard Risk and Restoration Modeling for Resilience-Informed Decision Making in Railway Networks</h4>
-          <p class="authors">Farahani, S., Shojaeian, A., Behnam, B., &amp; Roohi, M. (2023)</p>
-          <p class="venue">Sustainable and Resilient Infrastructure, 8(5), 470–491</p>
-          <p class="pub-theme">Theme: <a href="#theme-networks">Network resilience</a></p>
-        </div>
-        <a class="pub-doi" href="https://doi.org/10.1080/23789689.2023.2170090" target="_blank" rel="noopener">DOI</a>
-      </article>
+    <div class="pub-year" data-year="2024">
+      <h3>2024</h3>
+      <ul class="pubs">
+        <li class="pub" id="pub-rcns-2024" data-year="2024">
+          <div>
+            <h4>Multi-disciplinary Seismic Resilience Modeling for Developing Mitigation Policies and Recovery Planning</h4>
+            <p class="authors">Roohi, M., Ghasemi, S., Sediek, O., Jeon, H., van de Lindt, J. W., Shields, M., Hamideh, S., &amp; Cutler, H.</p>
+            <p class="venue">Resilient Cities and Structures, 3(2), 66–84</p>
+            <p class="pub-links"><span class="lbl">Area</span><a href="#theme-community">Community platforms</a><span class="lbl">Funding</span><a href="#fund-nist-incore">NIST PREP</a></p>
+          </div>
+          <a class="doi" href="https://doi.org/10.1016/j.rcns.2024.07.003" target="_blank" rel="noopener">DOI</a>
+        </li>
+        <li class="pub" id="pub-ijdrr-2024-sediek" data-year="2024">
+          <div>
+            <h4>A Genetic Algorithm Framework for Seismic Retrofit of Building Portfolios to Enhance Community Resilience</h4>
+            <p class="authors">Sediek, O. A., Roohi, M., &amp; van de Lindt, J. W.</p>
+            <p class="venue">International Journal of Disaster Risk Reduction, 104570</p>
+            <p class="pub-links"><span class="lbl">Area</span><a href="#theme-community">Community resilience</a><span class="lbl">Funding</span><a href="#fund-nist-incore">NIST / IN-CORE</a></p>
+          </div>
+          <a class="doi" href="https://doi.org/10.1016/j.ijdrr.2024.104570" target="_blank" rel="noopener">DOI</a>
+        </li>
+        <li class="pub" id="pub-risk-2024-sediek" data-year="2024">
+          <div>
+            <h4>A Decision Support Methodology for Seismic Design Requirements of Buildings to Achieve Community-Level Resilience Metrics</h4>
+            <p class="authors">Sediek, O. A., Roohi, M., &amp; van de Lindt, J. W.</p>
+            <p class="venue">ASCE-ASME Journal of Risk and Uncertainty in Engineering Systems, Part A</p>
+            <p class="pub-links"><span class="lbl">Area</span><a href="#theme-community">Community resilience</a><span class="lbl">Funding</span><a href="#fund-nist-incore">NIST / IN-CORE</a></p>
+          </div>
+          <a class="doi" href="https://doi.org/10.1061/AJRUA6.RUENG-1213" target="_blank" rel="noopener">DOI</a>
+        </li>
+        <li class="pub" id="pub-sei-2024-makhoul" data-year="2024">
+          <div>
+            <h4>Seismic Resilience of Interdependent Built Environment for Integrating Structural Health Monitoring and Emerging Technologies in Decision-Making</h4>
+            <p class="authors">Makhoul, N., Roohi, M., van de Lindt, J. W., et al.</p>
+            <p class="venue">Structural Engineering International, 34(1), 19–33</p>
+            <span class="award">IABSE Outstanding Paper 2025</span>
+            <p class="pub-links"><span class="lbl">Area</span><a href="#theme-community">Open platforms</a><a href="#theme-multihazard">Cascading</a></p>
+          </div>
+          <a class="doi" href="https://doi.org/10.1080/10168664.2023.2295901" target="_blank" rel="noopener">DOI</a>
+        </li>
+      </ul>
+    </div>
 
-    </div>
-  </div>
-</section>
-
-<section id="news">
-  <div class="container">
-    <div class="section-head">
-      <p class="eyebrow">News &amp; recognition</p>
-      <h2>Recent highlights</h2>
-    </div>
-    <div class="news-grid">
-      <article class="news-card">
-        <p class="when">Award · 2025</p>
-        <h3>IABSE Outstanding Scientific Paper Award</h3>
-        <p>International recognition for interdependent built-environment resilience and SHM decision-making work.</p>
-      </article>
-      <article class="news-card">
-        <p class="when">Award · 2025</p>
-        <h3>ASCE JSE Editor’s Choice</h3>
-        <p>Hospital network resilience in Hatay after the 2023 cascading earthquakes in Türkiye.</p>
-      </article>
-      <article class="news-card">
-        <p class="when">Award · 2025</p>
-        <h3>EOS OpenSees Research &amp; Innovation Award</h3>
-        <p>Recognition for dissipated hysteretic energy reconstruction in instrumented buildings (J. Eng. Mech., 2021).</p>
-      </article>
-      <article class="news-card">
-        <p class="when">Student · 2026</p>
-        <h3>Pramodit Adhikari — ASCE EMI Student Paper Award</h3>
-        <p>National student paper recognition for SiRIUS tornado / wind resilience research.</p>
-      </article>
-      <article class="news-card">
-        <p class="when">Service · 2025–</p>
-        <h3>Chair, ASCE Objective Resilience Committee</h3>
-        <p>National leadership advancing objective resilience methods and community practice.</p>
-      </article>
-      <article class="news-card">
-        <p class="when">Platform · 2026–2028</p>
-        <h3>NSF POSE Phase II — IN-CORE open-source ecosystem</h3>
-        <p>Implementing an open-source ecosystem for interdependent networked community resilience modeling.</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="about-band" id="about">
-  <div class="container about-grid">
-    <div>
-      <p class="eyebrow" style="color:var(--star)">About</p>
-      <h2>Building resilience intelligence for the built environment</h2>
-    </div>
-    <div>
-      <p>
-        Dr. Milad Roohi is a tenure-track Assistant Professor in the Charles W. Durham School of Architectural
-        Engineering and Construction at UNL and director of the SiRIUS Lab. Before UNL, he was a Senior Scientist
-        at Aon Impact Forecasting and a postdoctoral fellow at the NIST Center for Risk-Based Community Resilience
-        Planning. He earned his Ph.D. from the University of Vermont.
-      </p>
-      <ul class="about-list">
-        <li>NIST Senior Research Associate (PREP) · Project IN-CORE Community Resilience Specialist</li>
-        <li>Adjunct Faculty, Utah State University · NSRI Academic Network Member</li>
-        <li>Prior: Aon Impact Forecasting · NIST CoE postdoc · Ph.D., University of Vermont</li>
-        <li>Lab site with people, funding, and testbeds: <a href="https://sirius.unl.edu/" style="color:var(--star)">sirius.unl.edu</a></li>
+    <div class="pub-year" data-year="earlier">
+      <h3>Selected earlier <small>2020 to 2023</small></h3>
+      <ul class="pubs">
+        <li class="pub" id="pub-jobe-2022" data-year="earlier">
+          <div>
+            <h4>Deep Learning for Post-earthquake Structural Assessment by Accounting for Mechanics-Based Model Uncertainty</h4>
+            <p class="authors">Cheraghzade, M., &amp; Roohi, M. (2022)</p>
+            <p class="venue">Journal of Building Engineering, 57, 104837</p>
+            <p class="pub-links"><span class="lbl">Area</span><a href="#theme-dt-shm">Digital twins and SHM</a></p>
+          </div>
+          <a class="doi" href="https://doi.org/10.1016/j.jobe.2022.104837" target="_blank" rel="noopener">DOI</a>
+        </li>
+        <li class="pub" id="pub-jem-2021" data-year="earlier">
+          <div>
+            <h4>Reconstructing Element-by-Element Dissipated Hysteretic Energy in Instrumented Buildings: Application to the Van Nuys Hotel Testbed</h4>
+            <p class="authors">Roohi, M., Hernandez, E. M., &amp; Rosowsky, D. V. (2021)</p>
+            <p class="venue">Journal of Engineering Mechanics, 147(1), 04020141</p>
+            <span class="award">EOS OpenSees Award 2025</span>
+            <p class="pub-links"><span class="lbl">Area</span><a href="#theme-dt-shm">Digital twins and SHM</a><span class="lbl">Funding</span><a href="#fund-nasa-epscor">NASA EPSCoR / SHM line</a></p>
+          </div>
+          <a class="doi" href="https://doi.org/10.1061/(ASCE)EM.1943-7889.0001864" target="_blank" rel="noopener">DOI</a>
+        </li>
+        <li class="pub" id="pub-mssp-2021" data-year="earlier">
+          <div>
+            <h4>An Extended Model-Based Observer for State Estimation in Nonlinear Hysteretic Structural Systems</h4>
+            <p class="authors">Roohi, M., Erazo, K., Rosowsky, D. V., &amp; Hernandez, E. M. (2021)</p>
+            <p class="venue">Mechanical Systems and Signal Processing, 146, 107015</p>
+            <p class="pub-links"><span class="lbl">Area</span><a href="#theme-dt-shm">Digital twins and SHM</a></p>
+          </div>
+          <a class="doi" href="https://doi.org/10.1016/j.ymssp.2020.107015" target="_blank" rel="noopener">DOI</a>
+        </li>
+        <li class="pub" id="pub-jcshm-2020" data-year="earlier">
+          <div>
+            <h4>Performance-Based Post-Earthquake Decision-Making for Instrumented Buildings</h4>
+            <p class="authors">Roohi, M., &amp; Hernandez, E. M. (2020)</p>
+            <p class="venue">Journal of Civil Structural Health Monitoring, 10(5), 775–792</p>
+            <p class="pub-links"><span class="lbl">Area</span><a href="#theme-dt-shm">Digital twins and SHM</a></p>
+          </div>
+          <a class="doi" href="https://doi.org/10.1007/s13349-020-00416-1" target="_blank" rel="noopener">DOI</a>
+        </li>
+        <li class="pub" id="pub-sie-2021" data-year="earlier">
+          <div>
+            <h4>Implication of Building Inventory Accuracy on Physical and Socio-economic Resilience Metrics for Informed Decision-Making in Natural Hazards</h4>
+            <p class="authors">Roohi, M., van de Lindt, J. W., Rosenheim, N., Hu, Y., &amp; Cutler, H. (2021)</p>
+            <p class="venue">Structure and Infrastructure Engineering, 17(4), 534–554</p>
+            <p class="pub-links"><span class="lbl">Area</span><a href="#theme-community">Building inventories</a><span class="lbl">Funding</span><a href="#fund-nist-incore">NIST / IN-CORE</a></p>
+          </div>
+          <a class="doi" href="https://doi.org/10.1080/15732479.2020.1845753" target="_blank" rel="noopener">DOI</a>
+        </li>
+        <li class="pub" id="pub-sri-2023" data-year="earlier">
+          <div>
+            <h4>Probabilistic Seismic Multi-Hazard Risk and Restoration Modeling for Resilience-Informed Decision Making in Railway Networks</h4>
+            <p class="authors">Farahani, S., Shojaeian, A., Behnam, B., &amp; Roohi, M. (2023)</p>
+            <p class="venue">Sustainable and Resilient Infrastructure, 8(5), 470–491</p>
+            <p class="pub-links"><span class="lbl">Area</span><a href="#theme-networks">Network resilience</a></p>
+          </div>
+          <a class="doi" href="https://doi.org/10.1080/23789689.2023.2170090" target="_blank" rel="noopener">DOI</a>
+        </li>
       </ul>
     </div>
   </div>
 </section>
 
-<section id="join">
+<!-- News ================================================================= -->
+<section class="section" id="news" aria-labelledby="news-heading">
   <div class="container">
-    <div class="join">
+    <div class="section-head">
       <div>
-        <h2>Interested in joining SiRIUS?</h2>
-        <p>
-          We welcome motivated undergraduate and graduate students interested in multi-hazard resilience,
-          digital twins, sensing, and decision support. Email with subject
-          <strong>Prospective Student – LAST NAME</strong> and one PDF: CV, unofficial transcripts, and a short research statement.
-        </p>
-        <p class="hiring">Actively recruiting — inquire about currently funded Ph.D. openings and start terms</p>
+        <p class="eyebrow">News and recognition</p>
+        <h2 id="news-heading">Recent highlights</h2>
       </div>
-      <a class="btn btn-primary" href="mailto:milad.roohi@unl.edu?subject=Prospective%20Student%20%E2%80%93%20">Email Dr. Roohi →</a>
+    </div>
+    <ul class="news-list">
+      <li class="news-item">
+        <p class="when">Award · 2025</p>
+        <div>
+          <h3>IABSE Outstanding Scientific Paper Award</h3>
+          <p>International recognition for interdependent built-environment resilience and SHM decision-making work. See the <a href="#pub-sei-2024-makhoul">paper</a>.</p>
+        </div>
+      </li>
+      <li class="news-item">
+        <p class="when">Award · 2025</p>
+        <div>
+          <h3>ASCE Journal of Structural Engineering Editor’s Choice</h3>
+          <p>Hospital network resilience in Hatay after the 2023 cascading earthquakes in Türkiye. See the <a href="#pub-jse-2025-hatay">paper</a>.</p>
+        </div>
+      </li>
+      <li class="news-item">
+        <p class="when">Award · 2025</p>
+        <div>
+          <h3>EOS OpenSees Research and Innovation Award</h3>
+          <p>Recognition for dissipated hysteretic energy reconstruction in instrumented buildings (<a href="#pub-jem-2021">J. Eng. Mech., 2021</a>).</p>
+        </div>
+      </li>
+      <li class="news-item">
+        <p class="when">Student · 2026</p>
+        <div>
+          <h3>Pramodit Adhikari receives the ASCE EMI Student Paper Award</h3>
+          <p>National student paper recognition for SiRIUS tornado and wind resilience research.</p>
+        </div>
+      </li>
+      <li class="news-item">
+        <p class="when">Service · 2025–</p>
+        <div>
+          <h3>Chair, ASCE Objective Resilience Committee</h3>
+          <p>National leadership advancing objective resilience methods and community practice.</p>
+        </div>
+      </li>
+      <li class="news-item">
+        <p class="when">Platform · 2026–2028</p>
+        <div>
+          <h3>NSF POSE Phase II for the IN-CORE open-source ecosystem</h3>
+          <p>Implementing an open-source ecosystem for interdependent networked community resilience modeling. See the <a href="#fund-nsf-pose">project</a>.</p>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- About ================================================================ -->
+<section class="section" id="about" aria-labelledby="about-heading">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">About</p>
+        <h2 id="about-heading">Background and roles</h2>
+      </div>
+    </div>
+    <div class="about-grid">
+      <div>
+        <p class="bio">
+          Dr. Milad Roohi is a tenure-track Assistant Professor in the Charles W. Durham School of Architectural
+          Engineering and Construction at the University of Nebraska–Lincoln and director of the SiRIUS Lab.
+          Before UNL, he was a Senior Scientist at Aon Impact Forecasting and a postdoctoral fellow at the NIST
+          Center for Risk-Based Community Resilience Planning. He earned his Ph.D. from the University of Vermont.
+        </p>
+        <ul class="roles">
+          <li><strong>NIST Senior Research Associate (PREP)</strong> · Project IN-CORE Community Resilience Specialist</li>
+          <li><strong>Adjunct Faculty, Utah State University</strong> · NSRI Academic Network Member</li>
+          <li><strong>Prior:</strong> Aon Impact Forecasting · NIST CoE postdoc · Ph.D., University of Vermont</li>
+          <li>Lab site with people, funding, and testbeds: <a href="https://sirius.unl.edu/" target="_blank" rel="noopener">sirius.unl.edu</a></li>
+        </ul>
+      </div>
+      <aside class="facts" aria-labelledby="facts-heading">
+        <h3 id="facts-heading">At a glance</h3>
+        <dl>
+          <dt>52</dt><dd>works, in print and in review</dd>
+          <dt>430</dt><dd>citations on Google Scholar, June 2026</dd>
+          <dt>11</dt><dd>h-index, Google Scholar, June 2026</dd>
+          <dt>80</dt><dd>professional presentations</dd>
+        </dl>
+        <p>Counts follow the CV and Google Scholar profile as of June 2026.</p>
+      </aside>
     </div>
   </div>
 </section>
 
-<footer>
-  <div class="container footer-inner">
-    <div>© <span id="y"></span> SiRIUS Lab · Milad Roohi · University of Nebraska–Lincoln</div>
-    <div class="footer-links">
-      <a href="https://sirius.unl.edu/">UNL SiRIUS</a>
-      <a href="https://scholar.google.com/citations?user=5jfQpTkAAAAJ&amp;hl=en">Scholar</a>
-      <a href="https://orcid.org/0000-0002-8937-3158">ORCID</a>
-      <a href="https://engineering.unl.edu/durhamschool/person/milad-roohi/">Durham profile</a>
+<!-- Join ================================================================= -->
+<section class="section join" id="join" aria-labelledby="join-heading">
+  <div class="container join-grid">
+    <div>
+      <p class="eyebrow">Join the lab</p>
+      <h2 id="join-heading">Interested in joining SiRIUS?</h2>
+      <p>
+        We welcome motivated undergraduate and graduate students interested in multi-hazard resilience,
+        digital twins, sensing, and decision support.
+      </p>
+      <span class="recruiting">Actively recruiting. Inquire about currently funded Ph.D. openings and start terms.</span>
     </div>
+    <div>
+      <ol class="steps">
+        <li>Email <a href="mailto:milad.roohi@unl.edu">milad.roohi@unl.edu</a> with the subject <strong>Prospective Student – LAST NAME</strong>.</li>
+        <li>Attach one PDF containing your CV, unofficial transcripts, and a short research statement.</li>
+        <li>Mention which <a href="#research">research area</a> interests you most.</li>
+      </ol>
+      <a class="btn" href="mailto:milad.roohi@unl.edu?subject=Prospective%20Student%20%E2%80%93%20">Email Dr. Roohi</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>© <span id="y">2026</span> SiRIUS Lab · Milad Roohi · University of Nebraska–Lincoln</div>
+    <ul class="footer-links">
+      <li><a href="https://sirius.unl.edu/">UNL SiRIUS</a></li>
+      <li><a href="https://scholar.google.com/citations?user=5jfQpTkAAAAJ&amp;hl=en">Scholar</a></li>
+      <li><a href="https://orcid.org/0000-0002-8937-3158">ORCID</a></li>
+      <li><a href="https://engineering.unl.edu/durhamschool/person/milad-roohi/">Durham profile</a></li>
+      <li><a href="#top">Back to top</a></li>
+    </ul>
   </div>
 </footer>
 
-<script>
-  document.getElementById('y').textContent = new Date().getFullYear();
-  const toggle = document.getElementById('navToggle');
-  const links = document.getElementById('navLinks');
-  const nav = document.querySelector('.site-nav');
-  toggle.addEventListener('click', () => links.classList.toggle('open'));
-  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
-  const onScroll = () => nav.classList.toggle('is-scrolled', window.scrollY > 12);
-  onScroll();
-  window.addEventListener('scroll', onScroll, { passive: true });
-</script>
+<script src="script.js" defer></script>
 </body>
 </html>
